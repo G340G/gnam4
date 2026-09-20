@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6a623">
+  <title>Gnam — il tuo menù, dalla tua spesa</title>
+  <link rel="stylesheet" href="styles.css?v=11">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-dot">🍊</span><div><strong>gnam</strong><small>spesa → scadenze → menù</small></div></div>
+    <div class="top-actions"><button id="loadDemo" class="ghost">Demo</button><button id="clearAll" class="ghost">Azzera</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div><p class="eyebrow">FOOD OS SEMPLICE</p><h1>Compra quello che ti serve.<br><span>Gnam pensa al resto.</span></h1><p class="lead">Inserisci la spesa, le scadenze e il numero di persone. Gnam costruisce pranzo e cena per 7 giorni, usando davvero ciò che hai.</p></div>
+      <div class="hero-card"><div class="hero-score" id="heroScore">—</div><div><b>Qualità della spesa</b><p id="heroScoreText">Aggiungi qualche ingrediente per iniziare.</p></div></div>
+    </section>
+
+    <section class="controls card">
+      <div class="section-title"><div><p class="eyebrow">01 · PARTENZA RAPIDA</p><h2>Hai già fatto la spesa?</h2></div><span class="muted">I prezzi sono coerenti tra i preset.</span></div>
+      <div class="preset-grid" id="presetGrid"></div>
+      <div class="form-row compact"><label>Persone<select id="people"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label>Stile<select id="style"><option value="normal">Normale</option><option value="sport">Sportivo</option><option value="elegant">Elegante</option></select></label><label>Difficoltà<select id="difficulty"><option value="1">Facile</option><option value="2" selected>Facile+</option><option value="3">Media</option></select></label></div>
+    </section>
+
+    <section class="card" id="shoppingCard">
+      <div class="section-title"><div><p class="eyebrow">02 · LA TUA SPESA</p><h2>Ingredienti, quantità, scadenza</h2><p class="muted">La scadenza suggerita è solo un aiuto: per la sicurezza fa sempre fede l'etichetta.</p></div><div class="score-pill" id="shoppingScore">—</div></div>
+      <form id="addForm" class="add-form">
+        <div class="field grow"><label for="ingredientInput">Ingrediente</label><input id="ingredientInput" autocomplete="off" placeholder="es. pollo, zucchine, burro di arachidi…"><div id="suggestions" class="suggestions hidden"></div></div>
+        <div class="field"><label for="qtyInput">Quantità</label><input id="qtyInput" type="number" min="0.1" step="0.1" value="1"></div>
+        <div class="field"><label for="unitInput">Unità</label><select id="unitInput"><option>g</option><option>kg</option><option>ml</option><option>l</option><option>pz</option></select></div>
+        <div class="field"><label for="expiryInput">Scadenza</label><input id="expiryInput" type="date"></div>
+        <button class="primary add-btn" type="submit">+ Aggiungi</button>
+      </form>
+      <div id="shoppingList" class="shopping-list"></div>
+      <div class="shopping-analysis" id="shoppingAnalysis"></div>
+    </section>
+
+    <section class="card planner-card" id="plannerCard">
+      <div class="section-title"><div><p class="eyebrow">03 · IL MENÙ</p><h2>7 giorni, pranzo + cena</h2><p class="muted">Prima scadenze e quantità, poi equilibrio nutrizionale e varietà.</p></div><button id="generateBtn" class="primary">Genera menù</button></div>
+      <div id="planStatus" class="status"></div>
+      <div id="calendar" class="calendar"></div>
+    </section>
+
+    <section class="card" id="detailsCard">
+      <div class="section-title"><div><p class="eyebrow">04 · DETTAGLIO</p><h2 id="detailsTitle">Seleziona un pasto</h2></div><span class="score-pill" id="dayScore">—</span></div>
+      <div id="detailsBody" class="details-empty">Clicca su pranzo o cena per vedere ingredienti, quantità, passaggi e perché l'intera giornata è equilibrata.</div>
+    </section>
+  </main>
+
+  <footer><span>Gnam v11 · statico · nessuna API necessaria per il funzionamento</span><span id="footerDate"></span></footer>
+  <script src="app.js?v=11"></script>
+</body>
+</html>
